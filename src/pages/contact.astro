@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact } from '../data/site';
+import { Mail, MapPin, Phone, Printer, ArrowRight } from '@lucide/astro';
+---
+<BaseLayout title="Contact Waterscape Consultants | Houston, Texas" description="Contact Waterscape Consultants to discuss planning, design and engineering for water amenities." currentPath="/contact/" image="/images/baylor-university-med-center.webp">
+  <PageHero compact eyebrow="CONTACT WATERSCAPE" title="Let's start with<br/><em>the project.</em>" description="Tell us what you are planning, where the project is located and what kind of professional support you are looking for." image="/images/baylor-university-med-center.webp" facts={[{label:'LOCATION',value:'Houston, Texas'},{label:'PRACTICE',value:'Water amenity consulting'}]} />
+  <main>
+    <section class="section-space wrap contact-layout">
+      <div class="contact-details reveal">
+        <p class="section-label">GET IN TOUCH</p><h2>Talk with<br/><em>Waterscape.</em></h2>
+        <p>For project enquiries, provide a brief description of the site and the water amenity you are considering. The information will help frame an initial conversation.</p>
+        <div class="contact-detail"><Phone size={19}/><div><small>TELEPHONE</small><a href={`tel:${contact.phoneHref}`}>{contact.phone}</a></div></div>
+        <div class="contact-detail"><Mail size={19}/><div><small>EMAIL</small><a href={`mailto:${contact.email}`}>{contact.email}</a></div></div>
+        <div class="contact-detail"><MapPin size={19}/><div><small>ADDRESS LISTED IN 2026 PROJECT RECORD</small><address>{contact.address}</address></div></div>
+        <div class="contact-detail"><Printer size={19}/><div><small>FAX, LEGACY LISTING</small><span>{contact.fax}</span></div></div>
+        <a class="text-action" href="https://www.google.com/maps/search/?api=1&query=11002+Maize+Lane+Houston+TX+77041" target="_blank" rel="noreferrer">VIEW LOCATION <ArrowRight size={16}/></a>
+      </div>
+      <form class="contact-form reveal" data-contact-form>
+        <p class="section-label">PROJECT ENQUIRY</p><h2>Tell us what you're planning.</h2>
+        <div class="form-grid">
+          <label>Full name<input name="name" autocomplete="name" required /></label>
+          <label>Company<input name="company" autocomplete="organization" /></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="full-field">Project location<input name="location" placeholder="City, state or project address" /></label>
+          <label class="full-field">Project type<select name="projectType"><option value="">Select a project type</option><option>Architectural water feature</option><option>Aquatic facility</option><option>Lake or pond</option><option>Assessment or audit</option><option>Other water amenity project</option></select></label>
+          <label class="full-field">Project details<textarea name="message" rows="5" required></textarea></label>
+        </div>
+        <button class="button button-blue form-submit" type="submit">PREPARE ENQUIRY <ArrowRight size={17}/></button>
+        <p class="form-note">This form prepares an email in your default mail application. It does not transmit or store your information on this website.</p>
+        <p class="form-status" role="status" data-form-status></p>
+      </form>
+    </section>
+  </main>
+</BaseLayout>

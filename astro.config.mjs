@@ -1,0 +1,11 @@
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  site: 'https://www.waterscapeconsultants.com',
+  output: 'static',
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

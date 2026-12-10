@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { projects } from '../../data/site';
+const items = projects.filter((project) => project.category === 'Lakes');
+---
+<BaseLayout title="Lake Projects | Waterscape Consultants" description="Lake and campus water projects listed in the Waterscape Consultants portfolio." currentPath="/projects/lakes/" image="/images/cisco-systems-lake.webp">
+  <PageHero compact eyebrow="PROJECTS / LAKES" title="Water landscapes<br/><em>at a larger scale.</em>" description="Lake and water landscape projects from the Waterscape Consultants portfolio." image="/images/cisco-systems-lake.webp" facts={[{label:'CATEGORY',value:'Lakes and water landscapes'},{label:'PROJECT WORK',value:'Campus lakes · Landscapes'}]} />
+  <main><section class="section-space wrap"><div class="section-heading-row reveal"><div><p class="section-label">LAKE PROJECTS</p><h2>Water as part of<br/>the wider landscape.</h2></div><p class="section-side-copy">Project names and locations are reproduced from the original firm portfolio. Click a photograph to view it larger.</p></div><ProjectGrid items={items}/></section><ContactBand title="Planning a lake or water landscape?" copy="Talk with Waterscape about the site, scale and project requirements." /></main>
+</BaseLayout>

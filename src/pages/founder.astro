@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBand from '../components/ContactBand.astro';
+---
+<BaseLayout title="Harry Beckwith III, PE | Waterscape Consultants" description="The professional background of Harry Beckwith III, PE, founder of Waterscape Consultants." currentPath="/founder/" image="/images/administaff-lake.webp">
+  <PageHero compact eyebrow="THE FOUNDER" title="Harry Beckwith III, PE.<br/><em>Engineering shaped by experience.</em>" description="Founder of Waterscape Consultants, with a professional background spanning fluid and heat-transfer design, lake construction, water amenity engineering and project delivery." image="/images/administaff-lake.webp" facts={[{label:'WATERSCAPE INCORPORATED',value:'1995'},{label:'PROFESSIONAL EXPERIENCE',value:'Beginning in 1979'}]} />
+  <main>
+    <section class="section-space wrap founder-intro">
+      <div class="founder-quote reveal"><p class="section-label">LEADERSHIP</p><h2>From early planning through engineering and construction administration.</h2></div>
+      <div class="founder-bio reveal">
+        <p class="large-copy">Harry Beckwith is primarily responsible for the general management of Waterscape Consultants. He directly oversees the planning, engineering and construction administration of the firm's projects.</p>
+        <p>His experience includes natural and sterilized water feature projects. He has pioneered or assisted in the development and patent application of dozens of water technology products. His work combines applied engineering knowledge with practical understanding of construction methods, budgets and schedules.</p>
+        <p>His involvement in the design and construction of water-related projects has included public and private work as both a prime consultant and sub-consultant.</p>
+        <p>In addition to consulting, Harry has authored and conducted classes and seminars and has participated in architectural and engineering continuing education. He is also an annual speaker at several professional trade shows and conferences.</p>
+        <p>His water amenity-related litigation work has included expert witness and forensic consulting, accident and loss research, arbitration, negotiation, case and witness preparation and trial testimony.</p>
+        <a class="founder-profile-link" href="https://www.linkedin.com/in/harry-beckwith-iii-pe-8157647/" target="_blank" rel="noopener noreferrer">View professional profile</a>
+      </div>
+    </section>
+    <section class="founder-reach section-space">
+      <div class="wrap">
+        <div class="section-heading-row reveal"><div><p class="section-label">PROJECT EXPERIENCE</p><h2>A broad range of project scales and settings.</h2></div><p class="section-side-copy">The original founder profile describes work across a broad range of project sizes, locations and water environments.</p></div>
+        <div class="founder-reach-grid">
+          <div class="founder-reach-item reveal"><strong data-count-to="1500" data-count-suffix="+" data-count-format="comma">1,500+</strong><span>planned and built projects</span></div>
+          <div class="founder-reach-item reveal"><strong data-count-to="47">47</strong><span>states with project experience</span></div>
+          <div class="founder-reach-item reveal"><strong data-count-to="19">19</strong><span>countries with project experience</span></div>
+          <div class="founder-reach-item reveal"><strong data-count-to="24" data-count-prefix="$" data-count-suffix="M+">$24M+</strong><span>project costs exceeding $24 million</span></div>
+          <div class="founder-reach-item reveal"><strong data-count-to="375" data-count-suffix="+" data-count-format="comma">375+</strong><span>acres of water across project experience</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="founder-timeline-section section-space">
+      <div class="wrap"><div class="section-heading-row reveal"><div><p class="section-label">PROFESSIONAL BACKGROUND</p><h2>A career developed<br/>around water and engineering.</h2></div><p class="section-side-copy">The firm's original biography records the following milestones in Harry Beckwith's professional history.</p></div>
+        <div class="founder-timeline">
+          <article class="timeline-entry reveal"><strong>1979</strong><div><h3>Fluid and heat-transfer design</h3><p>Design experience relating to fluid and heat transfer in the petrochemical industry.</p></div></article>
+          <article class="timeline-entry reveal"><strong>1983</strong><div><h3>Lake construction management</h3><p>Moved into a managerial position with a golf course lake construction firm.</p></div></article>
+          <article class="timeline-entry reveal"><strong>1995</strong><div><h3>Waterscape Consultants incorporated</h3><p>Established the firm to focus on planning, engineering and delivery of water amenities.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <ContactBand title="Talk with Waterscape about your next water amenity." copy="Start a conversation about the project and the engineering experience it requires." />
+  </main>
+</BaseLayout>

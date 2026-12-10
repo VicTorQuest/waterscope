@@ -1,0 +1,11 @@
+---
+interface Props { label: string; title: string; copy?: string; className?: string; }
+const { label, title, copy, className = '' } = Astro.props;
+---
+<div class:list={["section-intro", className, "reveal"]}>
+  <p class="section-label">{label}</p>
+  <div class="section-intro-content">
+    <h2 set:html={title}></h2>
+    {copy && <p>{copy}</p>}
+  </div>
+</div>

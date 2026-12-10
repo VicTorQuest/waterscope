@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionIntro from '../../components/SectionIntro.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { awards } from '../../data/site';
+import { ArrowRight } from '@lucide/astro';
+const categories = [
+  { name: 'Architectural', copy: 'Fountains, water features and architectural environments.', image: '/images/one-arts-plaza-dallas.webp', href: '/projects/architectural/' },
+  { name: 'Aquatics', copy: 'Pools, recreational facilities and aquatic venues.', image: '/images/san-angelo-pool.webp', href: '/projects/aquatics/' },
+  { name: 'Lakes', copy: 'Lakes and water environments for campuses and landscapes.', image: '/images/cisco-systems-lake.webp', href: '/projects/lakes/' },
+];
+---
+<BaseLayout title="Projects | Waterscape Consultants" description="Explore architectural, aquatic and lake projects listed in the Waterscape Consultants portfolio." currentPath="/projects/" image="/images/main-street-square-fountain-hero.webp">
+  <PageHero compact eyebrow="PROJECT PORTFOLIO" title="Water projects.<br/><em>Across different settings.</em>" description="A selection of architectural water features, aquatic facilities and lake projects from the Waterscape Consultants portfolio." image="/images/main-street-square-fountain-hero.webp" facts={[{label:'PORTFOLIO',value:'Architectural · Aquatics · Lakes'},{label:'PROJECT APPROACH',value:'Planning · Design · Engineering'}]} />
+  <main>
+    <section class="section-space wrap">
+      <SectionIntro label="PROJECT CATEGORIES" title="A portfolio shaped by<br/><em>the setting and the brief.</em>" copy="The original portfolio groups project work into three areas. Explore each category to view the projects listed by Waterscape Consultants." />
+      <div class="category-feature-grid">
+        {categories.map((category) => <a class="category-feature reveal" href={category.href}>
+          <div class="category-feature-image"><img src={category.image} alt={category.name + ' water amenity project'} loading="lazy" /></div>
+          <div class="category-feature-meta"><div><p>{category.name.toUpperCase()}</p><h2>{category.name}</h2><span>{category.copy}</span></div><ArrowRight size={21}/></div>
+        </a>)}
+      </div>
+    </section>
+    <section class="awards-section section-space" id="awards">
+      <div class="wrap awards-layout">
+        <div class="awards-heading reveal"><p class="section-label">AWARD-WINNING PROJECTS</p><h2>Recognised by design and landscape architecture organisations.</h2><p>The original Waterscape website lists the following project awards and recognitions. The firm notes the contributions of the wider project teams and clients.</p></div>
+        <div class="award-accordions">
+          {awards.map((group, index) => <details class="award-group" open={index === 0}><summary><span>{group.organization}</span><small>{group.entries.length} listed recognitions</small><span class="award-plus" aria-hidden="true"></span></summary><ul>{group.entries.map((entry) => <li>{entry}</li>)}</ul></details>)}
+        </div>
+      </div>
+    </section>
+    <ContactBand title="A project starts with its context." copy="Tell us about the site, the water amenity and what the project needs to achieve." />
+  </main>
+</BaseLayout>

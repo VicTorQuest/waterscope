@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { Waves, Building2, Ruler, Users, DraftingCompass } from '@lucide/astro';
+---
+<BaseLayout title="About Waterscape Consultants | The Firm" description="Learn about Waterscape Consultants, a specialist practice for visual and recreational water amenities." currentPath="/about/" image="/images/la-cantera.webp">
+  <PageHero compact eyebrow="ABOUT WATERSCAPE" title="A specialist practice<br/><em>for water environments.</em>" description="Creative, functional and technically coordinated design solutions for recreational and visual water amenities." image="/images/la-cantera.webp" facts={[{label:'FORMED',value:'1995'},{label:'PRACTICE',value:'Planning · Design · Engineering'}]} />
+  <main>
+    <section class="section-space wrap about-statement">
+      <SectionIntro label="THE FIRM" title="Professional service.<br/><em>Project-specific thinking.</em>" copy="Waterscape Consultants is committed to providing each client with the highest quality professional service and creative, functional designs that are cost-effective to construct, maintain and operate." />
+      <div class="about-statement-copy reveal"><p class="large-copy">Personal attention and clear communication are central to the way the firm approaches planning and construction.</p><p>Experience across a broad range of water amenity projects gives the team the perspective to address project-specific requirements and applicable local, state and national standards and regulations.</p></div>
+    </section>
+    <section class="about-photo-band image-reveal"><img src="/images/amarillo-aquatics.webp" alt="Water feature and landscape at Kelsey Seybold Main Campus" loading="lazy" /></section>
+    <section class="section-space wrap">
+      <div class="section-heading-row reveal"><div><p class="section-label">AREAS OF EXPERIENCE</p><h2>Water environments<br/>of many types and scales.</h2></div><p class="section-side-copy">Past projects listed by the firm include lakes, ponds, river and stream restoration, fish farms, zoo habitats, fountains, waterfalls, swimming pools, diving pools, splash pads and recreational and competitive venues.</p></div>
+      <div class="expertise-grid">
+        <div class="expertise-item reveal"><Waves size={25}/><h3>Lakes & ponds</h3><p>Large-scale water bodies, ponds and lake environments.</p></div>
+        <div class="expertise-item reveal"><Building2 size={25}/><h3>Architectural features</h3><p>Fountains, waterfalls and visual water installations.</p></div>
+        <div class="expertise-item reveal"><Users size={25}/><h3>Recreational venues</h3><p>Swimming, diving, splash pad and competitive facilities.</p></div>
+        <div class="expertise-item reveal"><DraftingCompass size={25}/><h3>Specialist environments</h3><p>River and stream restoration, fish farms and zoo habitats.</p></div>
+      </div>
+    </section>
+    <section class="section-space about-disciplines">
+      <div class="wrap disciplines-layout">
+        <div class="reveal"><p class="section-label">ENGINEERING DISCIPLINES</p><h2>Different disciplines.<br/><em>One coordinated outcome.</em></h2><p>Waterscape identifies the technical expertise required for each project and coordinates the work around its specific needs.</p></div>
+        <div class="discipline-list reveal"><p>Civil engineering</p><p>Mechanical engineering</p><p>Structural engineering</p><p>Geotechnical engineering</p><p>Electrical engineering</p><p>Specialist consultants, artists, programmers, animators, biologists and chemists</p></div>
+      </div>
+    </section>
+    <ContactBand title="Every project has its own requirements." copy="Discuss the water amenity you are planning and the professional support it needs." />
+  </main>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { projects } from '../../data/site';
+const items = projects.filter((project) => project.category === 'Aquatics');
+---
+<BaseLayout title="Aquatic Projects | Waterscape Consultants" description="Aquatic facilities and recreational water projects listed in the Waterscape Consultants portfolio." currentPath="/projects/aquatics/" image="/images/san-angelo-pool.webp">
+  <PageHero compact eyebrow="PROJECTS / AQUATICS" title="Aquatic facilities.<br/><em>For recreation and competition.</em>" description="Swimming, recreational and competitive water facilities from the Waterscape Consultants portfolio." image="/images/san-angelo-pool.webp" facts={[{label:'CATEGORY',value:'Aquatic facilities'},{label:'PROJECT WORK',value:'Pools · Recreation · Competition'}]} />
+  <main><section class="section-space wrap"><div class="section-heading-row reveal"><div><p class="section-label">AQUATIC PROJECTS</p><h2>Spaces for recreation<br/>and competition.</h2></div><p class="section-side-copy">Project names and locations are reproduced from the original firm portfolio. Click a photograph to view it larger.</p></div><ProjectGrid items={items}/></section><ContactBand title="Planning an aquatic facility?" copy="Discuss the facility, its users and the engineering scope required." /></main>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { projects } from '../../data/site';
+const items = projects.filter((project) => project.category === 'Architectural');
+---
+<BaseLayout title="Architectural Water Amenities | Waterscape Consultants" description="Architectural water amenity projects listed in the Waterscape Consultants portfolio." currentPath="/projects/architectural/" image="/images/market-square-park.webp">
+  <PageHero compact eyebrow="PROJECTS / ARCHITECTURAL" title="Water features as<br/><em>part of the architecture.</em>" description="A selection of architectural water environments, fountains and landscape features from the original Waterscape portfolio." image="/images/market-square-park.webp" facts={[{label:'CATEGORY',value:'Architectural water amenities'},{label:'PROJECT WORK',value:'Fountains · Water features · Landscapes'}]} />
+  <main><section class="section-space wrap"><div class="section-heading-row reveal"><div><p class="section-label">ARCHITECTURAL PROJECTS</p><h2>Designed for the spaces<br/>around them.</h2></div><p class="section-side-copy">Project names and locations are reproduced from the original firm portfolio. Click a photograph to view it larger.</p></div><ProjectGrid items={items}/></section><ContactBand title="Planning an architectural water feature?" copy="Discuss the site, design intent and engineering scope with Waterscape." /></main>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import { ArrowRight, MapPin, Phone, Mail } from '@lucide/astro';
+import { contact } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="footer-top wrap">
+    <div class="footer-brand-block">
+      <a href="/" class="footer-brand" aria-label="Waterscape Consultants home"><img src="/images/waterscape-logo-white.png" alt="Waterscape Consultants, Inc." width="629" height="166" loading="lazy" /></a>
+      <p>Visual and recreational water amenities, planned and engineered with care.</p>
+    </div>
+    <div class="footer-nav-block">
+      <h2>Explore</h2>
+      <a href="/about/">About Us</a>
+      <a href="/founder/">The Founder</a>
+      <a href="/projects/">Projects</a>
+      <a href="/services/">Services</a>
+      <a href="/contact/">Contact Us</a>
+    </div>
+    <div class="footer-nav-block">
+      <h2>Project categories</h2>
+      <a href="/projects/architectural/">Architectural</a>
+      <a href="/projects/aquatics/">Aquatics</a>
+      <a href="/projects/lakes/">Lakes</a>
+    </div>
+    <div class="footer-contact-block">
+      <h2>Get in touch</h2>
+      <a href={`tel:${contact.phoneHref}`}><Phone size={15} />{contact.phone}</a>
+      <a href={`mailto:${contact.email}`}><Mail size={15} />{contact.email}</a>
+      <p><MapPin size={15} />{contact.address}</p>
+      <a class="footer-direction" href="https://www.google.com/maps/search/?api=1&query=11002+Maize+Lane+Houston+TX+77041" target="_blank" rel="noreferrer">View location <ArrowRight size={15} /></a>
+    </div>
+  </div>
+  <div class="footer-bottom wrap">
+    <p>© {new Date().getFullYear()} Waterscape Consultants, Inc.</p>
+    <p>Visual and recreational water amenities</p>
+  </div>
+</footer>

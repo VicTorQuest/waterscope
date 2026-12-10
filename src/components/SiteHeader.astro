@@ -1,0 +1,44 @@
+---
+import { ChevronDown, Menu, X } from '@lucide/astro';
+const { currentPath = '/' } = Astro.props;
+type NavLink = { label: string; href: string; children?: { label: string; href: string }[] };
+const links: NavLink[] = [
+  { label: 'HOME', href: '/' },
+  { label: 'ABOUT US', href: '/about/' },
+  { label: 'THE FOUNDER', href: '/founder/' },
+  { label: 'PROJECTS', href: '/projects/', children: [
+    { label: 'Architectural', href: '/projects/architectural/' },
+    { label: 'Aquatics', href: '/projects/aquatics/' },
+    { label: 'Lakes', href: '/projects/lakes/' },
+  ] },
+  { label: 'SERVICES', href: '/services/' },
+];
+const isActive = (href: string) => currentPath === href || (href === '/projects/' && currentPath.startsWith('/projects/'));
+---
+<header class="site-header" data-header>
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Waterscape Consultants home">
+      <img class="brand-logo brand-logo-light" src="/images/waterscape-logo-white.png" alt="Waterscape Consultants, Inc." width="629" height="166" />
+      <img class="brand-logo brand-logo-dark" src="/images/waterscape-logo-navy.png" alt="" aria-hidden="true" width="629" height="166" />
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+      <span class="sr-only">Open navigation</span>
+      <Menu class="nav-toggle-open" size={23} strokeWidth={1.8} />
+      <X class="nav-toggle-close" size={23} strokeWidth={1.8} />
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" data-primary-nav>
+      {links.map((link) => (
+        <div class:list={["nav-item", { "nav-item-dropdown": !!link.children, "is-active": isActive(link.href) }]}>
+          <a class="nav-link" href={link.href} data-astro-prefetch aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+          {link.children && <>
+            <button class="nav-dropdown-toggle" type="button" aria-label="Toggle project pages" aria-expanded="false" data-dropdown-toggle><ChevronDown size={13} strokeWidth={2} /></button>
+            <div class="nav-dropdown">
+              {link.children.map((child) => <a href={child.href} data-astro-prefetch>{child.label}</a>)}
+            </div>
+          </>}
+        </div>
+      ))}
+      <a class="nav-contact" href="/contact/" data-astro-prefetch>CONTACT US</a>
+    </nav>
+  </div>
+</header>

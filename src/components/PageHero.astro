@@ -1,0 +1,30 @@
+---
+import { ArrowRight } from '@lucide/astro';
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  compact?: boolean;
+  actionLabel?: string;
+  actionHref?: string;
+  facts?: { label: string; value: string }[];
+  home?: boolean;
+}
+const { eyebrow, title, description, image, compact = false, actionLabel = 'DISCUSS A PROJECT', actionHref = '/contact/', facts = [], home = false } = Astro.props;
+---
+<section class:list={["page-hero", { "page-hero-home": home, "page-hero-compact": compact }]} style={`--hero-image: url('${image}')`}>
+  <div class="hero-image" aria-hidden="true"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-content wrap">
+    <div class="hero-main-copy">
+      <p class="hero-eyebrow" data-hero-eyebrow>{eyebrow}</p>
+      <h1 data-hero-title set:html={title}></h1>
+      <p class="hero-description" data-hero-description>{description}</p>
+      <a class="button button-blue" href={actionHref} data-astro-prefetch data-hero-cta>{actionLabel}<ArrowRight size={17} strokeWidth={1.8} /></a>
+    </div>
+    {facts.length > 0 && <aside class="hero-facts" aria-label="Company details" data-hero-facts>
+      {facts.map((fact) => <div class="hero-fact"><span>{fact.label}</span><strong>{fact.value}</strong></div>)}
+    </aside>}
+  </div>
+</section>

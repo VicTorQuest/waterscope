@@ -1,0 +1,30 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import type { Project } from '../data/site';
+interface Props { items: Project[]; heading?: string; label?: string; linkHref?: string; linkText?: string; }
+const { items, heading = 'Selected project work', label = 'PROJECTS', linkHref = '/projects/', linkText = 'VIEW ALL PROJECTS' } = Astro.props;
+---
+<section class="project-carousel-section section-space">
+  <div class="wrap">
+    <div class="section-heading-row reveal">
+      <div><p class="section-label">{label}</p><h2>{heading}</h2></div>
+      <div class="carousel-controls">
+        <button class="carousel-arrow project-prev" type="button" aria-label="Previous projects"><ArrowLeft size={19} /></button>
+        <button class="carousel-arrow project-next" type="button" aria-label="Next projects"><ArrowRight size={19} /></button>
+        <a class="text-action" href={linkHref}>{linkText}<ArrowRight size={16} /></a>
+      </div>
+    </div>
+    <div class="swiper project-swiper" data-project-swiper>
+      <div class="swiper-wrapper">
+        {items.map((project) => <div class="swiper-slide">
+          <a class="project-slide" href={project.category === 'Architectural' ? '/projects/architectural/' : project.category === 'Aquatics' ? '/projects/aquatics/' : '/projects/lakes/'}>
+            <div class="project-slide-image"><img src={project.image} alt={project.title} loading="lazy" decoding="async" /></div>
+            <div class="project-slide-meta"><div><p>{project.category.toUpperCase()}</p><h3>{project.title}</h3>{project.location && <small>{project.location}</small>}</div><span class="project-slide-arrow"><ArrowRight size={19} /></span></div>
+          </a>
+        </div>)}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { serviceGroups } from '../data/site';
+import { ClipboardCheck, Compass, Ruler, HardHat, Waves, Scale } from '@lucide/astro';
+const icons = [ClipboardCheck, Compass, Ruler, HardHat, Waves, Scale];
+---
+<BaseLayout title="Services | Waterscape Consultants" description="Assessment, planning, design, construction administration, post-construction and legal support services." currentPath="/services/" image="/images/grand-lakes.webp">
+  <PageHero compact eyebrow="SERVICES" title="Professional support<br/><em>for every project stage.</em>" description="Waterscape does not prescribe a fixed scope of work. Services are selected to meet the requirements of each water amenity project." image="/images/grand-lakes.webp" facts={[{label:'SERVICE APPROACH',value:'Project-specific scope'},{label:'SUPPORT',value:'Concept through operation'}]} />
+  <main>
+    <section class="section-space wrap"><SectionIntro label="HOW WATERSCAPE WORKS" title="The right services for<br/><em>the project in front of you.</em>" copy="Whether employed as a prime consultant or part of a larger design team, Waterscape aims to enable each project to be designed and built with minimal overlap of services." /></section>
+    <section class="service-detail-section section-space"><div class="wrap service-detail-list">
+      {serviceGroups.map((group, index) => { const Icon = icons[index]; return <article class="service-detail reveal"><div class="service-detail-head"><Icon size={27} strokeWidth={1.5}/><h2>{group.title}</h2><p>{group.intro}</p></div><ul class="service-tags">{group.items.map((item) => <li>{item}</li>)}</ul></article>; })}
+    </div></section>
+    <ContactBand title="No fixed scope. Just the services the project requires." copy="Start a conversation about your water amenity and the support needed to move it forward." />
+  </main>
+</BaseLayout>

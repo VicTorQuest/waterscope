@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import ProjectSwiper from '../components/ProjectSwiper.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { projects, serviceGroups } from '../data/site';
+import { ArrowRight, Waves, Ruler, Compass, ClipboardCheck } from '@lucide/astro';
+const selected = [projects[0], projects[3], projects[8], projects[12], projects[5], projects[9]];
+const description = 'Waterscape Consultants provides planning, design and engineering for lakes, fountains, pools and recreational water amenities. Formed in 1995.';
+---
+<BaseLayout title="Waterscape Consultants | Water Amenity Engineering" description={description} image="/images/water-ripple-hero.webp" currentPath="/">
+  <PageHero home eyebrow="VISUAL & RECREATIONAL WATER AMENITIES" title="Planning & engineering<br/><em>for recreational water amenities.</em>" description="From architectural fountains and lakes to swimming pools and competitive aquatic facilities, we provide specialist design and engineering services from initial planning through construction." image="/images/water-ripple-hero.webp" actionLabel="DISCUSS A PROJECT" actionHref="/contact/" facts={[{ label: 'PRACTICE', value: 'Water amenity planning & engineering' }, { label: 'ESTABLISHED', value: '1995 · Houston, Texas' }]} />
+  <main>
+    <section class="about-home section-space wrap">
+      <SectionIntro label="ABOUT WATERSCAPE" title="Water is the feature.<br/><em>Engineering makes it work.</em>" copy="Waterscape Consultants, Inc. was formed in 1995 to provide unique design solutions for recreational and visual water amenities." />
+      <div class="about-home-grid">
+        <div class="about-home-copy reveal">
+          <p class="large-copy">From church baptismals and residential pools to lakes spanning hundreds of acres and Olympic-sized competitive venues, the firm has worked across water environments of many types and scales. Its original profile also describes water displays using computer-controlled fire, light and water sequencing.</p>
+          <p>Waterscape provides personal attention throughout planning and construction, coordinating the technical disciplines and specialist expertise each project requires.</p>
+          <a class="text-action" href="/about/">ABOUT THE FIRM <ArrowRight size={16} /></a>
+        </div>
+        <div class="about-home-mosaic">
+          <figure class="mosaic-large image-reveal"><img src="/images/enclave-parkway.webp" alt="Water feature at Enclave Parkway" loading="lazy" /><figcaption>Enclave Parkway</figcaption></figure>
+          <figure class="mosaic-small image-reveal"><img src="/images/kelsey-seybold-main-campus.webp" alt="Water feature at Kelsey Seybold Main Campus" loading="lazy" /><figcaption>Kelsey Seybold Main Campus</figcaption></figure>
+          <figure class="mosaic-small image-reveal"><img src="/images/one-arts-plaza-dallas.webp" alt="Water feature at One Arts Plaza" loading="lazy" /><figcaption>One Arts Plaza</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-home section-space">
+      <div class="wrap">
+        <div class="section-heading-row reveal">
+          <div><p class="section-label">PROFESSIONAL SERVICES</p><h2>Support at every stage<br/>of the process.</h2></div>
+          <p class="section-side-copy">Whether engaged as a prime consultant or as part of a larger design team, Waterscape provides the specific services required for the project.</p>
+        </div>
+        <div class="services-home-layout">
+          <div class="services-home-image image-reveal"><img src="/images/aquarium-restaurant-downtown.webp" alt="Aquatic water feature at Aquarium Restaurant Downtown" loading="lazy" /><div class="image-caption"><span>PLANNING · DESIGN · ENGINEERING</span><strong>Water amenities shaped by their setting.</strong></div></div>
+          <div class="services-home-list">
+            {serviceGroups.map((group, index) => <a class="service-link-row" href="/services/">
+              <div><h3>{group.title}</h3><p>{group.intro}</p></div><ArrowRight size={20} strokeWidth={1.7} />
+            </a>)}
+            <a class="text-action services-all-link" href="/services/">EXPLORE ALL SERVICES <ArrowRight size={16} /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities-home section-space">
+      <div class="wrap capabilities-layout">
+        <div class="capabilities-copy reveal">
+          <p class="section-label">A MULTIDISCIPLINARY PRACTICE</p>
+          <h2>Technical depth.<br/><em>One coordinated team.</em></h2>
+          <p>Waterscape's in-house engineering and technical expertise spans civil, mechanical, structural, geotechnical and electrical disciplines. A wider consultant network supports project-specific needs.</p>
+          <a class="text-action" href="/about/">ABOUT OUR APPROACH <ArrowRight size={16} /></a>
+        </div>
+        <div class="capability-list">
+          <div class="capability-item reveal"><Waves size={24} strokeWidth={1.5}/><div><h3>Water environments</h3><p>Lakes, ponds, fountains, waterfalls, pools and recreational venues.</p></div></div>
+          <div class="capability-item reveal"><Ruler size={24} strokeWidth={1.5}/><div><h3>Engineering disciplines</h3><p>Civil, mechanical, structural, geotechnical and electrical expertise.</p></div></div>
+          <div class="capability-item reveal"><Compass size={24} strokeWidth={1.5}/><div><h3>Project planning</h3><p>Feasibility, master planning, programming and phased improvements.</p></div></div>
+          <div class="capability-item reveal"><ClipboardCheck size={24} strokeWidth={1.5}/><div><h3>Project delivery</h3><p>Design documentation, construction administration and commissioning.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <ProjectSwiper items={selected} heading="Water amenities across different environments." label="SELECTED PROJECT WORK" linkHref="/projects/" />
+
+    <section class="recognition-home section-space wrap">
+      <div class="recognition-heading reveal"><p class="section-label">INDUSTRY RECOGNITION</p><h2>Work recognised by design and landscape architecture organisations.</h2></div>
+      <div class="recognition-copy reveal"><p>The original Waterscape portfolio records project recognition from organisations including the American Institute of Architects, the American Society of Landscape Architects, the Greater Houston Preservation Alliance and the Houston Business Journal.</p><a class="text-action" href="/projects/#awards">VIEW AWARD-WINNING PROJECTS <ArrowRight size={16}/></a></div>
+    </section>
+    <ContactBand title="Planning a water amenity?" copy="Tell us about the project, the site and the support you need. We can start with a conversation." />
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Waterscape Consultants, Inc.', url: 'https://www.waterscapeconsultants.com/', telephone: '+1-713-532-2007', foundingDate: '1995', address: { '@type': 'PostalAddress', streetAddress: '11002 Maize Lane', addressLocality: 'Houston', addressRegion: 'TX', postalCode: '77041', addressCountry: 'US' } })} />
+</BaseLayout>

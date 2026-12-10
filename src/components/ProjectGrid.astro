@@ -1,0 +1,12 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import type { Project } from '../data/site';
+interface Props { items: Project[]; }
+const { items } = Astro.props;
+---
+<div class="project-grid">
+  {items.map((project) => <button class="project-tile" type="button" data-lightbox data-image={project.image} data-caption={project.title}>
+    <span class="project-tile-image"><img src={project.image} alt={project.title} loading="lazy" decoding="async" /></span>
+    <span class="project-tile-meta"><span><small>{project.category.toUpperCase()}</small><strong>{project.title}</strong>{project.location && <em>{project.location}</em>}</span><i><ArrowRight size={18} /></i></span>
+  </button>)}
+</div>
