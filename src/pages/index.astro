@@ -8,8 +8,9 @@ import { projects, serviceGroups } from '../data/site';
 import { ArrowRight, Waves, Ruler, Compass, ClipboardCheck } from '@lucide/astro';
 const selected = [projects[0], projects[3], projects[8], projects[12], projects[5], projects[9]];
 const description = 'Waterscape Consultants provides planning, design and engineering for lakes, fountains, pools and recreational water amenities. Formed in 1995.';
+const ogDescription = 'Waterscape Consultants designs and engineers fountains, lakes, pools and recreational water amenities in Houston, Texas.';
 ---
-<BaseLayout title="Waterscape Consultants | Water Amenity Engineering" description={description} image="/images/water-ripple-hero.webp" currentPath="/">
+<BaseLayout title="Waterscape Consultants | Water Amenity Engineering" description={description} ogDescription={ogDescription} image="/images/water-ripple-hero.webp" currentPath="/">
   <PageHero home eyebrow="VISUAL & RECREATIONAL WATER AMENITIES" title="Planning & engineering<br/><em>for recreational water amenities.</em>" description="From architectural fountains and lakes to swimming pools and competitive aquatic facilities, we provide specialist design and engineering services from initial planning through construction." image="/images/water-ripple-hero.webp" actionLabel="DISCUSS A PROJECT" actionHref="/contact/" facts={[{ label: 'PRACTICE', value: 'Water amenity planning & engineering' }, { label: 'ESTABLISHED', value: '1995 · Houston, Texas' }]} />
   <main>
     <section class="about-home section-space wrap">
@@ -27,7 +28,6 @@ const description = 'Waterscape Consultants provides planning, design and engine
         </div>
       </div>
     </section>
-
     <section class="services-home section-space">
       <div class="wrap">
         <div class="section-heading-row reveal">
@@ -45,7 +45,6 @@ const description = 'Waterscape Consultants provides planning, design and engine
         </div>
       </div>
     </section>
-
     <section class="capabilities-home section-space">
       <div class="wrap capabilities-layout">
         <div class="capabilities-copy reveal">
@@ -62,9 +61,7 @@ const description = 'Waterscape Consultants provides planning, design and engine
         </div>
       </div>
     </section>
-
     <ProjectSwiper items={selected} heading="Water amenities across different environments." label="SELECTED PROJECT WORK" linkHref="/projects/" />
-
     <section class="recognition-home section-space wrap">
       <div class="recognition-heading reveal"><p class="section-label">INDUSTRY RECOGNITION</p><h2>Work recognised by design and landscape architecture organisations.</h2></div>
       <div class="recognition-copy reveal"><p>The original Waterscape portfolio records project recognition from organisations including the American Institute of Architects, the American Society of Landscape Architects, the Greater Houston Preservation Alliance and the Houston Business Journal.</p><a class="text-action" href="/projects/#awards">VIEW AWARD-WINNING PROJECTS <ArrowRight size={16}/></a></div>
